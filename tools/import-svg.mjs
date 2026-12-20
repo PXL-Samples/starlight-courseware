@@ -348,7 +348,7 @@ function importSvg(file) {
 	};
 	const out = [];
 	const L = (s = '') => out.push(s);
-	L(`# Imported from ${file.replace(/\\/g, '/').replace(/^.*\/(course\/\d\d-)/, '$1')} by scripts/import-svg.mjs.`);
+	L(`# Imported from ${file.replace(/\\/g, '/').replace(new RegExp(`^.*\\/(${COURSE_DIR}\\/)`), '$1')} by courseware-import-svg.`);
 	for (const h of header) for (const line of h.split('\n')) L(`# ${line.trim()}`);
 	L('# Layout only: the texts are in the :::diagram block of the page that shows it (or the gallery),');
 	L('# under the ids used here. The importer skips this file from now on, unless run with --overwrite.');

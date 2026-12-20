@@ -1,6 +1,6 @@
 {
   "name": "starlight-courseware",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "description": "A Starlight plugin for courses written in Markdown: interactive diagrams, widgets, slide decks, lab blocks and a glossary, with every word in the Markdown.",
   "type": "module",
   "license": "MIT",
