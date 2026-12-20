@@ -1,6 +1,6 @@
 {
   "name": "starlight-courseware",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "A Starlight plugin for courses written in Markdown: interactive diagrams, widgets, slide decks, lab blocks and a glossary, with every word in the Markdown.",
   "type": "module",
   "license": "MIT",
@@ -9,9 +9,21 @@
     "url": "git+https://github.com/PXL-Samples/starlight-courseware.git"
   },
   "homepage": "https://pxl-samples.github.io/starlight-courseware/",
-  "keywords": ["withastro", "starlight", "starlight-plugin", "astro", "course", "education", "diagrams", "slides"],
+  "keywords": [
+    "withastro",
+    "starlight",
+    "starlight-plugin",
+    "astro",
+    "course",
+    "education",
+    "diagrams",
+    "slides"
+  ],
   "exports": {
-    ".": "./index.mjs",
+    ".": {
+      "types": "./index.d.ts",
+      "default": "./index.mjs"
+    },
     "./kit": "./widgets/_kit.ts",
     "./canvas": "./widgets/_canvas.ts",
     "./diagram": "./widgets/_diagram.ts",
@@ -24,8 +36,21 @@
   "bin": {
     "courseware-check-diagrams": "./bin/check-diagrams.mjs"
   },
-  "files": ["index.mjs", "markdown", "widgets", "client", "components", "styles", "bin", "tools", "docs"],
-  "workspaces": ["demo"],
+  "files": [
+    "index.mjs",
+    "index.d.ts",
+    "markdown",
+    "widgets",
+    "client",
+    "components",
+    "styles",
+    "bin",
+    "tools",
+    "docs"
+  ],
+  "workspaces": [
+    "demo"
+  ],
   "scripts": {
     "dev": "npm run dev --workspace demo",
     "build": "npm run build --workspace demo",
@@ -41,5 +66,6 @@
     "@astrojs/markdown-satteri": ">=0.4.10",
     "@astrojs/starlight": ">=0.43.3",
     "astro": ">=7.3.6"
-  }
+  },
+  "types": "./index.d.ts"
 }
