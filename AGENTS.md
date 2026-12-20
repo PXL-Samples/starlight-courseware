@@ -1,6 +1,8 @@
 # AGENTS.md
 
-Guidance for coding agents working in this repository.
+Guidance for coding agents.
+
+**Converting a course to Starlight with this plugin? Read [docs/converting-a-course.md](docs/converting-a-course.md).** It has every step, the tools (`courseware-import-svg`, `courseware-port-docsify`) and the checks. The rest of this file is about working on the plugin itself.
 
 ## What this is
 

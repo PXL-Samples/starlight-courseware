@@ -45,4 +45,4 @@ export default function counter(el: HTMLElement) {
 - `starlight-courseware/kit`: `texts(el)` reads the texts of the block (`html(key, vars)` and `plain(key, vars)`, with `{name}` filled in), `props(el)` its attributes (`:::counter{start="5"}`), `stage(el)` the area to draw in, `button`, `row` and `message`.
 - `starlight-courseware/canvas`: a `Scene` that draws an animated canvas at any width and in both themes, with helpers for boxes, arrows, tokens and badges, and the theme's palette.
 
-A file whose name starts with `_` is a helper, not a widget. A widget is loaded only on a page that uses it. The build stops on a `:::name` block without a widget of that name, so a typo shows up before the page is published.
+A file whose name starts with `_` is a helper, not a widget. A widget is loaded only on a page that uses it. A `:::name` block without a widget of that name is left in the page as text, so a typo shows on the page.

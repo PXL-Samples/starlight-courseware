@@ -1,6 +1,6 @@
 {
   "name": "starlight-courseware",
-  "version": "0.1.1",
+  "version": "0.2.0",
   "description": "A Starlight plugin for courses written in Markdown: interactive diagrams, widgets, slide decks, lab blocks and a glossary, with every word in the Markdown.",
   "type": "module",
   "license": "MIT",
@@ -34,7 +34,9 @@
     "./package.json": "./package.json"
   },
   "bin": {
-    "courseware-check-diagrams": "./bin/check-diagrams.mjs"
+    "courseware-check-diagrams": "./bin/check-diagrams.mjs",
+    "courseware-import-svg": "./tools/import-svg.mjs",
+    "courseware-port-docsify": "./tools/port-docsify.mjs"
   },
   "files": [
     "index.mjs",

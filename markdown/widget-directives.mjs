@@ -24,7 +24,7 @@ const reservedKey = (k) => k === 'title' || k === 'rest' || k.includes('.');
 function checkDiagram(root, node, children) {
 	const src = node.attributes?.src;
 	const file = new URL(`src/diagrams/${src}.yaml`, root);
-	if (!src || !existsSync(file)) return;
+	if (!src || !existsSync(file)) throw new Error(`:::diagram{src="${src ?? ''}"}: no file src/diagrams/${src ?? '<src>'}.yaml`);
 	const d = parse(readFileSync(file, 'utf8'));
 	if (d?.text !== 'page') return;
 	const ids = (d.parts ?? []).map((p) => p[KINDS.find((k) => k in p)]).filter((v) => typeof v === 'string');

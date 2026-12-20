@@ -87,10 +87,17 @@ export default function counter(el: HTMLElement) {
 
 Checks:
 
-- The build stops on a `:::name` block without a widget, on a `:::diagram` without its YAML file, and on a `:::cast` without its recording.
+- The build stops on a `:::diagram` without its YAML file or whose texts do not match its parts, and on a `:::cast` without its recording. A `:::name` without a widget of that name is left in the page as text (Starlight's own `:::note` and `:::tip` use the same syntax), so a typo shows on the page.
 - `npx courseware-check-diagrams` checks every diagram block against its YAML file without a browser: unknown ids, missing texts, stories that name parts that do not exist.
 
 The diagram format: [docs/diagrams.md](docs/diagrams.md). Recording a terminal session: [tools/record-cast.sh](tools/record-cast.sh).
+
+## Converting a Docsify course
+
+[docs/converting-a-course.md](docs/converting-a-course.md) is the guide, written for an agent as well as a person: point your agent at that file. Two commands do the mechanical part, with the course's own values in `courseware.config.json`:
+
+- `npx courseware-import-svg <docsify-repo>/course --gallery`: every hand-written SVG becomes a diagram file, with a gallery page to compare each with its original.
+- `npx courseware-port-docsify <docsify-repo> <module>`: one module becomes Starlight pages, once.
 
 ## In this repository
 
@@ -102,6 +109,7 @@ client/          the scripts for tabs and glossary popups
 components/      the Starlight component overrides
 styles/          theme.css, base.css (layout), widgets.css, layout.css, slides.css
 bin/             courseware-check-diagrams
+tools/           courseware-import-svg, courseware-port-docsify, record-cast.sh
 demo/            the demo site, which documents every block
 ```
 
