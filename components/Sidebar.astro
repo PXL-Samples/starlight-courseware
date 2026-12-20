@@ -1,0 +1,32 @@
+---
+// The sidebar as in the Docsify course: the course logo, the search box, the navigation, and the
+// light/dark switch at the bottom. On wide screens there is no top bar (see Header.astro and the
+// layout rules in styles/base.css). On phones this is the menu; Starlight's own sidebar adds the switch
+// at its bottom there.
+import Default from '@astrojs/starlight/components/Sidebar.astro';
+import Search from '@astrojs/starlight/components/Search.astro';
+import ThemeSelect from '@astrojs/starlight/components/ThemeSelect.astro';
+import CourseLogo from './Logo.astro';
+---
+
+<!-- On phones the logo is in the top bar already. -->
+<div class="sl-hidden md:sl-block"><CourseLogo /></div>
+<Search class="sidebar-search" />
+<Default />
+<div class="sidebar-footer sl-hidden md:sl-flex">
+	<ThemeSelect />
+	<!-- Folds the navigation away (components/PanelFold.astro). -->
+	<button type="button" class="fold-btn" data-fold="nav" aria-controls="starlight__sidebar" aria-label="Hide the navigation" title="Hide the navigation">
+		<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M9.5 3.5 5 8l4.5 4.5M13 3.5 8.5 8l4.5 4.5" /></svg>
+	</button>
+</div>
+
+<style>
+	.sidebar-footer {
+		justify-content: space-between;
+		align-items: center;
+		margin-top: auto;
+		padding-block: 0.75rem;
+		border-top: 1px solid var(--sl-color-hairline);
+	}
+</style>

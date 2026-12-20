@@ -1,0 +1,164 @@
+---
+// A trail at the top of the content that stays in view while you scroll: the module, the page and
+// the section you are reading (with its subsection), for example
+// "Linux Kernel > Architecture and Privilege > System calls". Shown on wide screens only: below 72rem Starlight's own
+// "On this page" bar at the top does this job. Starlight renders Banner first inside <main>, so
+// this override is the place for it; Starlight's own banner follows.
+import type { StarlightRouteData } from '@astrojs/starlight/route-data';
+import Default from '@astrojs/starlight/components/Banner.astro';
+import PanelFold from './PanelFold.astro';
+
+type Entry = StarlightRouteData['sidebar'][number];
+const route = Astro.locals.starlightRoute;
+
+/** The groups from the top of the sidebar down to the current page. */
+function pathTo(entries: Entry[], parents: Extract<Entry, { type: 'group' }>[] = []): typeof parents | undefined {
+	for (const e of entries) {
+		if (e.type === 'link' && e.isCurrent) return parents;
+		if (e.type === 'group') {
+			const found = pathTo(e.entries, [...parents, e]);
+			if (found) return found;
+		}
+	}
+}
+const firstLink = (entries: Entry[]): string | undefined => {
+	for (const e of entries) {
+		if (e.type === 'link') return e.href;
+		const inner = firstLink(e.entries);
+		if (inner) return inner;
+	}
+};
+const groups = route.hasSidebar ? (pathTo(route.sidebar) ?? []) : [];
+const title = route.entry.data.title;
+// "Linux Kernel: Architecture and Privilege" under the module "Linux Kernel" reads as
+// "Architecture and Privilege" in the trail.
+const last = groups.at(-1)?.label;
+const short = last && title.startsWith(`${last}: `) ? title.slice(last.length + 2) : title;
+---
+
+{
+	route.hasSidebar && (
+		<nav class="course-trail print:hidden" aria-label="You are here">
+			<ol class="trail-inner">
+				{groups.map((g) => (
+					<li>
+						<a href={firstLink(g.entries)}>{g.label}</a>
+					</li>
+				))}
+				<li>
+					<a href="#_top" aria-current="page">
+						{short}
+					</a>
+				</li>
+				<li class="trail-section" hidden>
+					<a href="#" />
+				</li>
+				<li class="trail-sub" hidden>
+					<a href="#" />
+				</li>
+			</ol>
+		</nav>
+	)
+}
+<Default />
+<PanelFold />
+
+<script>
+	// The section is the last heading that has passed under the trail. (Starlight's "On this page"
+	// looks at a strip that assumes its top bar, which this layout removes, so it can lag a
+	// section behind here.)
+	const trail = document.querySelector<HTMLElement>('.course-trail');
+	const content = document.querySelector('.sl-markdown-content');
+	if (trail && content) {
+		const sec = trail.querySelector<HTMLElement>('.trail-section')!;
+		const sub = trail.querySelector<HTMLElement>('.trail-sub')!;
+		const headings = [...content.querySelectorAll<HTMLElement>('h2[id], h3[id]')];
+		const set = (li: HTMLElement, h: HTMLElement | undefined) => {
+			li.hidden = !h;
+			if (!h) return;
+			const a = li.querySelector('a')!;
+			a.href = `#${h.id}`;
+			a.textContent = h.textContent?.trim() ?? '';
+		};
+		let queued = false;
+		const update = () => {
+			queued = false;
+			const line = trail.getBoundingClientRect().bottom + 40;
+			let i = -1;
+			while (i + 1 < headings.length && headings[i + 1].getBoundingClientRect().top <= line) i++;
+			const cur = headings[i];
+			if (cur?.tagName === 'H3') {
+				let j = i;
+				while (j >= 0 && headings[j].tagName !== 'H2') j--;
+				set(sec, headings[j] ?? cur);
+				set(sub, headings[j] ? cur : undefined);
+			} else {
+				set(sec, cur);
+				set(sub, undefined);
+			}
+		};
+		const queue = () => {
+			if (!queued) (queued = true), requestAnimationFrame(update);
+		};
+		addEventListener('scroll', queue, { passive: true });
+		addEventListener('resize', queue);
+		update();
+	}
+</script>
+
+<style>
+	.course-trail {
+		display: none;
+	}
+	@media (min-width: 72rem) {
+		.course-trail {
+			display: block;
+			position: sticky;
+			top: 0;
+			z-index: 10;
+			padding: 0.6rem var(--sl-content-pad-x);
+			background: var(--sl-color-bg);
+			border-bottom: 1px solid var(--sl-color-hairline);
+		}
+	}
+	.trail-inner {
+		display: flex;
+		align-items: baseline;
+		gap: 0.5rem;
+		max-width: var(--sl-content-width);
+		margin: 0;
+		margin-inline: var(--sl-content-margin-inline, auto);
+		padding: 0;
+		list-style: none;
+		font-size: var(--sl-text-sm);
+		white-space: nowrap;
+		overflow: hidden;
+	}
+	.trail-inner li {
+		min-width: 0;
+		overflow: hidden;
+		text-overflow: ellipsis;
+		flex-shrink: 1;
+	}
+	/* The module and the page keep their full names first; a long section is cut short. */
+	.trail-inner li:not(.trail-section, .trail-sub) {
+		flex-shrink: 0;
+	}
+	.trail-inner li + li::before {
+		content: '\203A';
+		margin-inline-end: 0.5rem;
+		color: var(--sl-color-gray-4);
+	}
+	.trail-inner a {
+		color: var(--sl-color-gray-2);
+		text-decoration: none;
+	}
+	.trail-inner a:hover {
+		color: var(--sl-color-white);
+	}
+	.trail-inner li:last-child:not([hidden]) a,
+	.trail-inner li:has(+ li[hidden]) a {
+		color: var(--sl-color-text-accent);
+		font-weight: 600;
+	}
+</style>

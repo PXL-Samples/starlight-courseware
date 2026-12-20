@@ -1,0 +1,37 @@
+---
+// Starlight's right column ("On this page"), with a button that folds it away
+// (components/PanelFold.astro).
+import Default from '@astrojs/starlight/components/PageSidebar.astro';
+---
+
+<div class="toc-wrap">
+	<Default />
+	{
+		Astro.locals.starlightRoute.toc && (
+			<button type="button" class="fold-btn toc-fold" data-fold="toc" aria-label="Hide On this page" title="Hide On this page">
+				<svg viewBox="0 0 16 16" aria-hidden="true">
+					<path d="M6.5 3.5 11 8l-4.5 4.5M3 3.5 7.5 8 3 12.5" />
+				</svg>
+			</button>
+		)
+	}
+</div>
+
+<style>
+	/* At the bottom of the column, as the button of the navigation on the left. */
+	.toc-wrap {
+		position: relative;
+	}
+	/* The fold button sits at the bottom of the column; below 72em the column is the "On this page"
+	   bar above the content and has no button. */
+	@media (min-width: 72em) {
+		.toc-wrap {
+			min-height: 100vh;
+		}
+	}
+	.toc-fold {
+		position: absolute;
+		bottom: 0.9rem;
+		inset-inline-start: var(--sl-sidebar-pad-x);
+	}
+</style>

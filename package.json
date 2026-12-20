@@ -1,0 +1,45 @@
+{
+  "name": "starlight-courseware",
+  "version": "0.1.0",
+  "description": "A Starlight plugin for courses written in Markdown: interactive diagrams, widgets, slide decks, lab blocks and a glossary, with every word in the Markdown.",
+  "type": "module",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/PXL-Samples/starlight-courseware.git"
+  },
+  "homepage": "https://pxl-samples.github.io/starlight-courseware/",
+  "keywords": ["withastro", "starlight", "starlight-plugin", "astro", "course", "education", "diagrams", "slides"],
+  "exports": {
+    ".": "./index.mjs",
+    "./kit": "./widgets/_kit.ts",
+    "./canvas": "./widgets/_canvas.ts",
+    "./diagram": "./widgets/_diagram.ts",
+    "./components/*": "./components/*",
+    "./styles/*": "./styles/*",
+    "./widgets/*": "./widgets/*",
+    "./client/*": "./client/*",
+    "./package.json": "./package.json"
+  },
+  "bin": {
+    "courseware-check-diagrams": "./bin/check-diagrams.mjs"
+  },
+  "files": ["index.mjs", "markdown", "widgets", "client", "components", "styles", "bin", "tools", "docs"],
+  "workspaces": ["demo"],
+  "scripts": {
+    "dev": "npm run dev --workspace demo",
+    "build": "npm run build --workspace demo",
+    "check": "npm run check:diagrams --workspace demo"
+  },
+  "dependencies": {
+    "@expressive-code/plugin-collapsible-sections": "^0.44.4",
+    "@expressive-code/plugin-line-numbers": "^0.44.4",
+    "asciinema-player": "^3.19.0",
+    "yaml": "^2.9.1"
+  },
+  "peerDependencies": {
+    "@astrojs/markdown-satteri": ">=0.4.10",
+    "@astrojs/starlight": ">=0.43.3",
+    "astro": ">=7.3.6"
+  }
+}

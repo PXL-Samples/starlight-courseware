@@ -1,0 +1,12 @@
+---
+// Starlight's own MarkdownContent, plus the scripts that start the widgets, the tabs and the glossary popups on the page.
+import Default from '@astrojs/starlight/components/MarkdownContent.astro';
+---
+
+<Default><slot /></Default>
+
+<script>
+	import '../widgets/_index.ts';
+	import '../client/tabs.ts';
+	import '../client/glossary.ts';
+</script>

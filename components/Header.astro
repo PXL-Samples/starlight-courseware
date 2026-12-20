@@ -1,0 +1,46 @@
+---
+// The top bar. On pages with a sidebar it only shows on phones, with the course logo next to the
+// menu button; search is in the sidebar (Sidebar.astro). A page without a sidebar (the 404 page)
+// keeps the bar on every screen, with search and the light/dark switch.
+import Search from '@astrojs/starlight/components/Search.astro';
+import ThemeSelect from '@astrojs/starlight/components/ThemeSelect.astro';
+import CourseLogo from './Logo.astro';
+
+const { hasSidebar } = Astro.locals.starlightRoute;
+---
+
+<div class="header">
+	<CourseLogo class="header-logo" />
+	{
+		!hasSidebar && (
+			<div class="header-tools sl-flex print:hidden">
+				<Search />
+				<div class="sl-hidden md:sl-flex">
+					<ThemeSelect />
+				</div>
+			</div>
+		)
+	}
+</div>
+
+<style>
+	.header {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		gap: var(--sl-nav-gap);
+		height: 100%;
+	}
+	.header :global(.header-logo) {
+		height: 100%;
+		width: auto;
+	}
+	.header :global(.header-logo img) {
+		height: 100%;
+		width: auto;
+	}
+	.header-tools {
+		align-items: center;
+		gap: 1rem;
+	}
+</style>

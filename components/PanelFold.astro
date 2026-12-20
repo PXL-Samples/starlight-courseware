@@ -1,0 +1,54 @@
+---
+// Folding the side panels on wide screens: the navigation on the left (button at the bottom of the
+// sidebar) and "On this page" on the right (button next to its title). A folded panel leaves a thin
+// strip at the window edge that opens it again; the text column grows into the free space. The
+// choice is kept in localStorage ("fold-nav", "fold-toc") and set before the page paints by the
+// head script in index.mjs. Layout rules: styles/base.css, "Folding the side panels".
+const { hasSidebar, toc } = Astro.locals.starlightRoute;
+---
+
+{
+	hasSidebar && (
+		<button type="button" class="fold-strip fold-strip--nav" data-fold="nav" aria-controls="starlight__sidebar" aria-label="Show the navigation" title="Show the navigation">
+			<svg viewBox="0 0 16 16" aria-hidden="true">
+				<path d="M6.5 3.5 11 8l-4.5 4.5M3 3.5 7.5 8 3 12.5" />
+			</svg>
+		</button>
+	)
+}
+{
+	toc && (
+		<button type="button" class="fold-strip fold-strip--toc" data-fold="toc" aria-label="Show On this page" title="Show On this page">
+			<svg viewBox="0 0 16 16" aria-hidden="true">
+				<path d="M9.5 3.5 5 8l4.5 4.5M13 3.5 8.5 8l4.5 4.5" />
+			</svg>
+		</button>
+	)
+}
+
+<script>
+	const root = document.documentElement;
+	const key = { nav: 'foldNav', toc: 'foldToc' } as const;
+	type Panel = keyof typeof key;
+	const buttons = [...document.querySelectorAll<HTMLButtonElement>('button[data-fold]')];
+
+	const sync = () => {
+		for (const b of buttons) b.setAttribute('aria-expanded', String(!(key[b.dataset.fold as Panel] in root.dataset)));
+	};
+	for (const b of buttons) {
+		b.addEventListener('click', () => {
+			const panel = b.dataset.fold as Panel;
+			const fold = !(key[panel] in root.dataset);
+			if (fold) root.dataset[key[panel]] = '';
+			else delete root.dataset[key[panel]];
+			try {
+				localStorage.setItem(`fold-${panel}`, fold ? '1' : '0');
+			} catch {}
+			sync();
+			// Keep the keyboard where the reader is: on the button that undoes this.
+			const other = buttons.find((o) => o !== b && o.dataset.fold === panel);
+			other?.focus();
+		});
+	}
+	sync();
+</script>

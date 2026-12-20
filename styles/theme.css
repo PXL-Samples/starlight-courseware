@@ -1,0 +1,74 @@
+/* The default theme of starlight-courseware (leave it out with courseware({ theme: false })).
+   A dark blue theme with a green accent; figures use the One Dark and One Light colors. Values
+   marked "derived" keep the hue of a neighbor and reach 4.5:1 contrast where they are used for
+   text. */
+
+:root {
+	/* Dark theme (the default) */
+	--sl-color-white: #ffffff;
+	--sl-color-gray-1: #d4d4d4;
+	--sl-color-gray-2: #b4b4b4; /* textColor */
+	--sl-color-gray-3: #7f8c98;
+	--sl-color-gray-4: #3d5a73; /* derived */
+	--sl-color-gray-5: #1d3a52; /* derived: borderColor #0d2538 is too faint for lines */
+	--sl-color-gray-6: #0e2233; /* codeBackgroundColor */
+	--sl-color-black: #091a28; /* background */
+	--sl-color-accent-low: #0f3a2b; /* derived */
+	--sl-color-accent: #42b983; /* accent */
+	--sl-color-accent-high: #42b983;
+	--sl-color-bg-nav: #091a28;
+	--sl-color-bg-sidebar: #091a28;
+	--sl-color-bg-inline-code: #0e2233;
+
+	/* Figures: the One Dark colors, one meaning per color
+	   (diagrams/README.md): blue user space, green kernel, orange hardware, purple network,
+	   yellow the thing being explained, red an error. */
+	--fig-ink: #d4d4d4;
+	--fig-mute: #7f8c98;
+	--fig-line: #1d3a52;
+	--fig-bg: #0e2233;
+	--fig-panel: #091a28;
+	--fig-user: #61afef;
+	--fig-kernel: #98c379;
+	--fig-hw: #d19a66;
+	--fig-net: #c678dd;
+	--fig-hi: #e5c07b;
+	--fig-bad: #e06c75;
+	--fig-good: #98c379;
+	--fig-cfg: #e5c07b; /* yellow: configuration, or the thing being explained */
+	--fig-plain: #4e6273; /* derived: the outline of a neutral note card */
+}
+
+:root[data-theme='light'] {
+	--sl-color-white: #2c3e50; /* derived: headings one step darker than the text */
+	--sl-color-gray-1: #2c3e50;
+	--sl-color-gray-2: #34495e; /* textColor */
+	--sl-color-gray-3: #6a6d75;
+	--sl-color-gray-4: #a0abb5; /* derived */
+	--sl-color-gray-5: #dfe5ea; /* derived */
+	--sl-color-gray-6: #f8f8f8; /* codeBackgroundColor */
+	--sl-color-gray-7: #fcfcfc; /* derived */
+	--sl-color-black: #ffffff; /* background */
+	--sl-color-accent-low: #dff3ea; /* derived */
+	--sl-color-accent: #2a8259; /* derived: accent #42b983 is 2.6:1 on white, too low for link text */
+	--sl-color-accent-high: #1d5e40; /* derived */
+	--sl-color-bg-nav: #ffffff;
+	--sl-color-bg-sidebar: #ffffff;
+	--sl-color-bg-inline-code: #f8f8f8;
+
+	/* One Light colors, all at least 4.5:1 on #f8f8f8 */
+	--fig-ink: #34495e;
+	--fig-mute: #6a6d75;
+	--fig-line: #dfe5ea;
+	--fig-bg: #f8f8f8;
+	--fig-panel: #ffffff;
+	--fig-user: #2f67d8;
+	--fig-kernel: #3d7a3a;
+	--fig-hw: #8a5d00;
+	--fig-net: #a626a4;
+	--fig-hi: #8a6100;
+	--fig-bad: #c3342b;
+	--fig-good: #3d7a3a;
+	--fig-cfg: #8a6100;
+	--fig-plain: #a0abb5; /* derived */
+}

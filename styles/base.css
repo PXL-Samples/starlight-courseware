@@ -1,0 +1,153 @@
+/* The page layout of starlight-courseware.
+
+   No top bar (components/Sidebar.astro and Header.astro): on wide screens
+   a page with a sidebar has no top bar; the sidebar starts at the top of the window with the logo
+   and the search box. */
+@media (min-width: 50em) {
+	:root[data-has-sidebar] {
+		--sl-nav-height: 0rem;
+	}
+	:root[data-has-sidebar] .page > .header {
+		display: none;
+	}
+}
+
+/* The search box in the sidebar is a full-width box at every width, also in the phone menu. */
+site-search.sidebar-search button[data-open-modal] {
+	width: 100%;
+	max-width: none;
+	height: 2.5rem;
+	border: 1px solid var(--sl-color-gray-5);
+	border-radius: 0.5rem;
+	padding-inline: 0.75rem 0.5rem;
+	background-color: var(--sl-color-black);
+	color: var(--sl-color-gray-2);
+	font-size: var(--sl-text-sm);
+}
+site-search.sidebar-search button[data-open-modal]:hover {
+	border-color: var(--sl-color-gray-2);
+	color: var(--sl-color-white);
+}
+site-search.sidebar-search button[data-open-modal] > span {
+	display: block;
+}
+site-search.sidebar-search button[data-open-modal] > :last-child {
+	margin-inline-start: auto;
+}
+
+/* A link to a heading must not end under the sticky trail (components/Banner.astro). */
+@media (min-width: 72em) {
+	:root[data-has-sidebar] {
+		scroll-padding-top: 4.25rem;
+	}
+}
+
+/* Folding the side panels (components/PanelFold.astro): wide screens only, as the phone menu
+   and Starlight's "On this page" bar handle narrow ones. */
+:root {
+	--fold-strip: 1.75rem;
+}
+.fold-btn,
+.fold-strip {
+	display: none;
+	align-items: center;
+	justify-content: center;
+	margin: 0;
+	padding: 0;
+	border: 1px solid transparent;
+	background: none;
+	color: var(--sl-color-gray-3);
+	cursor: pointer;
+}
+.fold-btn {
+	width: 1.75rem;
+	height: 1.75rem;
+	border-radius: 0.35rem;
+}
+.fold-btn:hover,
+.fold-strip:hover {
+	color: var(--sl-color-white);
+	background: var(--sl-color-gray-6);
+}
+.fold-btn:focus-visible,
+.fold-strip:focus-visible {
+	outline: 2px solid var(--sl-color-accent);
+	outline-offset: -2px;
+}
+.fold-btn svg,
+.fold-strip svg {
+	width: 1rem;
+	height: 1rem;
+	fill: none;
+	stroke: currentColor;
+	stroke-width: 1.6;
+	stroke-linecap: round;
+	stroke-linejoin: round;
+}
+/* The strip a folded panel leaves at the window edge: all of it opens the panel again. */
+.fold-strip {
+	position: fixed;
+	inset-block: 0;
+	z-index: var(--sl-z-index-navbar);
+	width: var(--fold-strip);
+	background: var(--sl-color-bg-sidebar);
+	align-items: flex-end;
+	padding-block: 1.1rem;
+}
+.fold-strip--nav {
+	inset-inline-start: 0;
+	border-inline-end: 1px solid var(--sl-color-hairline-shade);
+}
+.fold-strip--toc {
+	inset-inline-end: 0;
+	border-inline-start: 1px solid var(--sl-color-hairline);
+}
+
+@media (min-width: 50em) {
+	.sidebar-footer .fold-btn {
+		display: flex;
+	}
+	:root[data-has-sidebar][data-fold-nav] {
+		--sl-content-inline-start: var(--fold-strip);
+	}
+	:root[data-fold-nav] .sidebar-pane {
+		transform: translateX(-100%);
+	}
+	/* Out of sight and out of the tab order; the search dialog stays usable with Ctrl K. */
+	:root[data-fold-nav] .sidebar-content > :not(site-search),
+	:root[data-fold-nav] site-search > button {
+		visibility: hidden;
+	}
+	:root[data-fold-nav] .fold-strip--nav {
+		display: flex;
+	}
+	:root[data-fold-nav]:not([data-fold-toc]) {
+		--sl-content-width: 55rem;
+	}
+}
+@media (min-width: 72em) {
+	.toc-wrap .fold-btn {
+		display: flex;
+	}
+	:root[data-has-toc][data-fold-toc] .right-sidebar-container {
+		display: none;
+	}
+	:root[data-has-toc][data-fold-toc] .main-pane {
+		--sl-content-margin-inline: auto;
+		width: calc(100% - var(--fold-strip));
+	}
+	:root[data-has-toc][data-fold-toc] .fold-strip--toc {
+		display: flex;
+	}
+	:root[data-has-toc][data-fold-toc]:not([data-fold-nav]) {
+		--sl-content-width: 55rem;
+	}
+	:root[data-has-toc][data-fold-toc][data-fold-nav] {
+		--sl-content-width: 65rem;
+	}
+}
+@media (prefers-reduced-motion: no-preference) and (min-width: 50em) {
+	.sidebar-pane {
+		transition: transform 0.2s ease;
+	}
+}

@@ -1,0 +1,37 @@
+# A web request: the browser asks the server, the server asks the database. An example of a diagram
+# with a story. Layout only: the texts are in the :::diagram block of the page.
+size: [800, 240]
+text: page
+
+parts:
+  - box: browser
+    color: user
+    at: [40, 80, 180, 90]
+  - box: server
+    color: kernel
+    at: [310, 80, 180, 90]
+    states:
+      busy: { badge: busy, badge-color: hi }
+  - box: db
+    color: hw
+    at: [580, 80, 180, 90]
+  - arrow: request
+    label-at: [265, 92]
+    path: [[220, 106], [310, 106]]
+  - arrow: query
+    label-at: [535, 92]
+    path: [[490, 125], [580, 125]]
+  - arrow: answer
+    label-at: [265, 168]
+    path: [[310, 150], [220, 150]]
+
+stories:
+  visit:
+    - focus: [browser, request, server]
+      token: { color: hi, path: [[220, 106], [310, 106]] }
+    - focus: [server, query, db]
+      set: { server: busy }
+      token: { color: hi, path: [[490, 125], [580, 125]] }
+    - focus: [server, answer, browser]
+      set: { server: default }
+      token: { color: good, path: [[310, 150], [220, 150]] }

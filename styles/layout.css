@@ -1,0 +1,163 @@
+/* Layout blocks from markdown/layout-directives.mjs: steps, tabs and file trees. */
+
+/* ---------- :::steps ---------- */
+.sl-markdown-content .steps > ol {
+	counter-reset: step;
+	list-style: none;
+	padding-inline-start: 0;
+}
+.sl-markdown-content .steps > ol > li {
+	counter-increment: step;
+	position: relative;
+	padding-inline-start: 2.75rem;
+	padding-bottom: 1rem;
+	margin-top: 0;
+}
+/* The number in a circle, and a line down to the next step. */
+.sl-markdown-content .steps > ol > li::before {
+	content: counter(step);
+	position: absolute;
+	inset-inline-start: 0;
+	top: 0;
+	width: 1.9rem;
+	height: 1.9rem;
+	border-radius: 50%;
+	display: grid;
+	place-items: center;
+	font-size: var(--sl-text-sm);
+	font-weight: 700;
+	color: var(--sl-color-text-accent);
+	border: 1.5px solid var(--sl-color-accent);
+	background: var(--sl-color-bg);
+}
+.sl-markdown-content .steps > ol > li::after {
+	content: '';
+	position: absolute;
+	inset-inline-start: calc(0.95rem - 0.75px);
+	top: 2.15rem;
+	bottom: 0.25rem;
+	width: 1.5px;
+	background: var(--sl-color-hairline-light);
+}
+.sl-markdown-content .steps > ol > li:last-child::after { display: none; }
+.sl-markdown-content .steps > ol > li > :first-child { margin-top: 0.2rem; font-weight: 600; }
+
+/* ---------- ::::tabs ---------- */
+.sl-markdown-content .tabs .tab-list {
+	display: flex;
+	gap: 0.25rem;
+	border-bottom: 1px solid var(--sl-color-hairline);
+	overflow-x: auto;
+}
+.sl-markdown-content .tabs .tab-list button {
+	margin: 0;
+	padding: 0.4rem 0.9rem;
+	border: 0;
+	border-bottom: 2px solid transparent;
+	background: none;
+	color: var(--sl-color-gray-2);
+	font: inherit;
+	font-size: var(--sl-text-sm);
+	cursor: pointer;
+	white-space: nowrap;
+}
+.sl-markdown-content .tabs .tab-list button[aria-selected='true'] {
+	color: var(--sl-color-text-accent);
+	border-bottom-color: var(--sl-color-accent);
+	font-weight: 600;
+}
+.sl-markdown-content .tabs .tab-list button:focus-visible { outline: 2px solid var(--sl-color-accent); outline-offset: -2px; }
+.sl-markdown-content .tabs > .tab-panel { margin-top: 0.75rem; }
+.sl-markdown-content .tabs > .tab-panel[hidden] { display: none; }
+/* Without JavaScript every panel shows, under its label. */
+.sl-markdown-content .tabs:not(:has(.tab-list)) > .tab-panel::before {
+	content: attr(data-label);
+	display: block;
+	font-weight: 600;
+	font-size: var(--sl-text-sm);
+}
+
+/* ---------- :::filetree ---------- */
+.sl-markdown-content .filetree {
+	padding: 0.75rem 1rem;
+	border: 1px solid var(--sl-color-gray-5);
+	border-radius: 0.5rem;
+	background: var(--sl-color-gray-6);
+	font-family: var(--__sl-font-mono, var(--sl-font-mono, monospace));
+	font-size: var(--sl-text-sm);
+	line-height: 1.7;
+}
+.sl-markdown-content .filetree ul { list-style: none; margin: 0; padding-inline-start: 0; }
+.sl-markdown-content .filetree ul ul {
+	padding-inline-start: 1.1rem;
+	margin-inline-start: 0.45rem;
+	border-inline-start: 1px solid var(--sl-color-gray-5);
+}
+.sl-markdown-content .filetree li { margin: 0; }
+.sl-markdown-content .filetree li > p { margin: 0; }
+.sl-markdown-content .filetree .ft-name { white-space: nowrap; }
+.sl-markdown-content .filetree .ft-name::before {
+	content: '';
+	display: inline-block;
+	width: 0.95em;
+	height: 0.95em;
+	margin-inline-end: 0.4em;
+	vertical-align: -0.12em;
+	background: currentColor;
+	-webkit-mask: var(--icon) center / contain no-repeat;
+	mask: var(--icon) center / contain no-repeat;
+}
+.sl-markdown-content .filetree .ft-dir > p > .ft-name, .sl-markdown-content .filetree .ft-dir > .ft-name { color: var(--fig-hw); font-weight: 600; }
+.sl-markdown-content .filetree .ft-dir > .ft-name::before, .sl-markdown-content .filetree .ft-dir > p > .ft-name::before {
+	--icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M1 3.5A1.5 1.5 0 0 1 2.5 2h3.6l1.6 1.6h5.8A1.5 1.5 0 0 1 15 5.1v7.4A1.5 1.5 0 0 1 13.5 14h-11A1.5 1.5 0 0 1 1 12.5z'/%3E%3C/svg%3E");
+}
+.sl-markdown-content .filetree .ft-file > .ft-name::before, .sl-markdown-content .filetree .ft-file > p > .ft-name::before {
+	--icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3.5 1h6L13 4.5v9A1.5 1.5 0 0 1 11.5 15h-8A1.5 1.5 0 0 1 2 13.5v-11A1.5 1.5 0 0 1 3.5 1zM9 1.5V5h3.5' fill-rule='evenodd'/%3E%3C/svg%3E");
+	opacity: 0.7;
+}
+.sl-markdown-content .filetree .ft-note { margin-inline-start: 0.7rem; color: var(--sl-color-gray-3); font-family: var(--sl-font, sans-serif); font-size: 0.95em; }
+.sl-markdown-content .filetree code { background: none; padding: 0; border: 0; font-size: inherit; }
+
+/* ---------- glossary links (markdown/glossary.mjs) ---------- */
+.sl-markdown-content a.gloss {
+	color: inherit;
+	text-decoration: underline dotted;
+	text-decoration-color: var(--sl-color-accent);
+	text-underline-offset: 0.2em;
+	text-decoration-thickness: 1.5px;
+}
+.sl-markdown-content a.gloss:hover { text-decoration-style: solid; }
+.gloss-tip {
+	position: absolute;
+	z-index: 100;
+	padding: 0.6rem 0.8rem;
+	border: 1px solid var(--sl-color-gray-5);
+	border-radius: 0.5rem;
+	background: var(--sl-color-bg-nav);
+	color: var(--sl-color-text);
+	font-size: var(--sl-text-sm);
+	line-height: 1.5;
+	box-shadow: var(--sl-shadow-md);
+	pointer-events: none;
+}
+.gloss-tip[hidden] { display: none; }
+.gloss-tip strong { color: var(--sl-color-text-accent); }
+/* The glossary page: an entry that was linked to stands out. */
+.sl-markdown-content li:target { background: var(--sl-color-accent-low); border-radius: 0.25rem; }
+
+/* :::figure: a photo or screenshot with its caption (layout-directives.mjs). */
+.sl-markdown-content .course-figure {
+	width: min(100%, var(--figure-width, 100%));
+	margin-inline: 0;
+}
+.sl-markdown-content .course-figure img {
+	width: 100%;
+	height: auto;
+	border-radius: 0.4rem;
+}
+.sl-markdown-content .course-figure figcaption {
+	margin-top: 0.4rem;
+	font-size: var(--sl-text-sm);
+	font-style: italic;
+	color: var(--sl-color-gray-3);
+}

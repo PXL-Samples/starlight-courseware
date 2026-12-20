@@ -1,0 +1,113 @@
+# Microprocessors: AND, OR and XOR side by side on the same two switches.
+# The reader flips A and B; every wire and output that is 1 turns green.
+# Layout only: the texts are in the :::diagram block of the page that shows it.
+
+size: [800, 340]
+text: page
+
+parts:
+  # The switches
+  - box: a
+    size: 17
+    logic: input
+    digit: true
+    at: [40, 90, 110, 56]
+  - box: b
+    size: 17
+    logic: input
+    digit: true
+    at: [40, 214, 110, 56]
+
+  # Wires from A (via x 250) and B (via x 310)
+  - arrow:
+    head: none
+    weight: 2
+    logic: a
+    path: [[150, 118], [250, 118], [250, 50], [380, 50]]
+  - arrow:
+    head: none
+    weight: 2
+    logic: a
+    path: [[250, 118], [250, 165], [380, 165]]
+  - arrow:
+    head: none
+    weight: 2
+    logic: a
+    path: [[250, 165], [250, 280], [380, 280]]
+  - dot:
+    logic: a
+    at: [250, 118]
+    r: 4
+  - dot:
+    logic: a
+    at: [250, 165]
+    r: 4
+  - arrow:
+    head: none
+    weight: 2
+    logic: b
+    path: [[150, 242], [310, 242], [310, 80], [380, 80]]
+  - arrow:
+    head: none
+    weight: 2
+    logic: b
+    path: [[310, 195], [380, 195]]
+  - arrow:
+    head: none
+    weight: 2
+    logic: b
+    path: [[310, 242], [310, 310], [380, 310]]
+  - dot:
+    logic: b
+    at: [310, 242]
+    r: 4
+  - dot:
+    logic: b
+    at: [310, 195]
+    r: 4
+
+  # The gates (IEC symbols)
+  - box: and
+    color: hw
+    size: 20
+    at: [380, 30, 90, 70]
+  - box: or
+    color: hw
+    size: 20
+    at: [380, 145, 90, 70]
+  - box: xor
+    color: hw
+    size: 20
+    at: [380, 260, 90, 70]
+
+  # Outputs
+  - arrow:
+    head: none
+    weight: 2
+    logic: a & b
+    path: [[470, 65], [600, 65]]
+  - arrow:
+    head: none
+    weight: 2
+    logic: a | b
+    path: [[470, 180], [600, 180]]
+  - arrow:
+    head: none
+    weight: 2
+    logic: a ^ b
+    path: [[470, 295], [600, 295]]
+  - box: and-out
+    size: 17
+    logic: a & b
+    digit: true
+    at: [600, 40, 160, 50]
+  - box: or-out
+    size: 17
+    logic: a | b
+    digit: true
+    at: [600, 155, 160, 50]
+  - box: xor-out
+    size: 17
+    logic: a ^ b
+    digit: true
+    at: [600, 270, 160, 50]
